@@ -345,7 +345,9 @@ async function makeForecast(lat, lon, date, model, infer, calendar, summary) {
     marine: marineSummary(marineDays, selectedDate),
     prediction: {category: p.label, probabilities: p.probabilities, model_name: 'Random Forest',
       feature_values: features, probabilities_calibrated: false, warnings: p.warnings},
-    outlook: weatherDays.filter(day => day.date >= selectedDate && marineDays.has(day.date)).slice(0, 3).map(view),
+    // Keep the outlook anchored to local today. If it started at selectedDate,
+    // picking a later day would remove today and leave no way back in the UI.
+    outlook: weatherDays.filter(day => day.date >= localToday && marineDays.has(day.date)).slice(0, 3).map(view),
     model: {...modelInfo, training_location: 'Honmoku, Japan', features: modelInfo.features,
       trained_through: modelInfo.trainingThrough, limitations: modelInfo.limitations || []}, warnings,
     attribution: {weather: 'Weather data by Open-Meteo (CC BY 4.0)',
