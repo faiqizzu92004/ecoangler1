@@ -1,0 +1,106 @@
+{
+  "protocol": "Chronological 80/20 split; split cutoff fitted on training median only.",
+  "trainingRows": 514,
+  "testRows": 129,
+  "trainingFrom": "2025-02-01",
+  "trainingThrough": "2026-07-09",
+  "testFrom": "2026-07-10",
+  "testThrough": "2026-11-26",
+  "trainingMedianCutoff": 4.6199598260000005,
+  "testClassCounts": {
+    "Poor Day": 84,
+    "Good Day": 45
+  },
+  "majorityBaselineAccuracy": 0.6511627906976745,
+  "models": {
+    "Random Forest": {
+      "accuracy": 0.7131782945736435,
+      "balancedAccuracy": 0.6817460317460318,
+      "macroF1": 0.6826673758393724,
+      "goodPrecision": 0.5909090909090909,
+      "goodRecall": 0.5777777777777777,
+      "confusionMatrix": [
+        [
+          66,
+          18
+        ],
+        [
+          19,
+          26
+        ]
+      ],
+      "classificationReport": {
+        "Poor Day": {
+          "precision": 0.7764705882352941,
+          "recall": 0.7857142857142857,
+          "f1-score": 0.7810650887573964,
+          "support": 84.0
+        },
+        "Good Day": {
+          "precision": 0.5909090909090909,
+          "recall": 0.5777777777777777,
+          "f1-score": 0.5842696629213483,
+          "support": 45.0
+        },
+        "accuracy": 0.7131782945736435,
+        "macro avg": {
+          "precision": 0.6836898395721925,
+          "recall": 0.6817460317460318,
+          "f1-score": 0.6826673758393724,
+          "support": 129.0
+        },
+        "weighted avg": {
+          "precision": 0.7117398333540604,
+          "recall": 0.7131782945736435,
+          "f1-score": 0.7124155216052867,
+          "support": 129.0
+        }
+      }
+    },
+    "XGBoost": {
+      "accuracy": 0.689922480620155,
+      "balancedAccuracy": 0.6638888888888889,
+      "macroF1": 0.6621267679413305,
+      "goodPrecision": 0.5531914893617021,
+      "goodRecall": 0.5777777777777777,
+      "confusionMatrix": [
+        [
+          63,
+          21
+        ],
+        [
+          19,
+          26
+        ]
+      ],
+      "classificationReport": {
+        "Poor Day": {
+          "precision": 0.7682926829268293,
+          "recall": 0.75,
+          "f1-score": 0.7590361445783133,
+          "support": 84.0
+        },
+        "Good Day": {
+          "precision": 0.5531914893617021,
+          "recall": 0.5777777777777777,
+          "f1-score": 0.5652173913043478,
+          "support": 45.0
+        },
+        "accuracy": 0.689922480620155,
+        "macro avg": {
+          "precision": 0.6607420861442657,
+          "recall": 0.6638888888888889,
+          "f1-score": 0.6621267679413305,
+          "support": 129.0
+        },
+        "weighted avg": {
+          "precision": 0.6932573828459709,
+          "recall": 0.689922480620155,
+          "f1-score": 0.6914249515757671,
+          "support": 129.0
+        }
+      }
+    }
+  },
+  "selectedForServing": "Random Forest"
+}

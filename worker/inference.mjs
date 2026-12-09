@@ -1,90 +1,95 @@
-/** Exact numeric-tree inference for the exported EcoAngler RF/XGBoost model.
- * No Python service, package downloads, inference API key, or catch history.
- * RF averages per-leaf class proportions. XGBoost adds one margin per class,
- * follows strict-less-than branches, then applies softmax. Equal probability
- * averaging produces the ensemble output. float32 operations match predictors.
- */
+/** Browser/Worker inference matching the binary Random Forest notebook pipeline. */
+function normalizeCategory(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const number = Number(value);
+  return Number.isFinite(number) && Number.isInteger(number) ? String(number) : String(value);
+}
+
 export function validateFeatures(model, record) {
-  if (model?.formatVersion !== 1) throw new Error('Unsupported EcoAngler model format.');
+  if (model?.formatVersion !== 2) throw new Error('Unsupported EcoAngler model format.');
   if (!record || typeof record !== 'object' || Array.isArray(record)) {
     throw new Error('Weather inputs must be an object.');
   }
-  const values = model.metadata.features.map((name) => {
+  const numeric = new Set(model.preprocessing.numericFeatures);
+  const categorical = new Set(model.preprocessing.categoricalFeatures);
+  const raw = model.metadata.features.map((name) => {
     const value = record[name];
-    if (typeof value !== 'number' || !Number.isFinite(value)) {
-      throw new Error(`A valid ${name} value is required for prediction.`);
+    if (numeric.has(name)) {
+      if (value === null || value === undefined || value === '') return null;
+      if (typeof value !== 'number' || !Number.isFinite(value)) {
+        throw new Error(`A valid ${name} value is required for prediction.`);
+      }
+      return Math.fround(value);
     }
-    return Math.fround(value);
+    if (categorical.has(name)) return normalizeCategory(value);
+    throw new Error(`The model does not recognize feature ${name}.`);
   });
-  for (const [name, low, high, integer] of [
-    ['airTemp', -100, 70, false], ['windSpeed', 0, 500, false],
-    ['pressure', 300, 1200, false], ['month', 1, 12, true],
-    ['weekday', 1, 7, true], ['isWeekend', 0, 1, true],
-  ]) {
-    const value = record[name];
-    if (value < low || value > high || (integer && !Number.isInteger(value))) {
+
+  const numericValues = Object.fromEntries(model.preprocessing.numericFeatures.map((name) => [name, record[name]]));
+  for (const [name, [low, high]] of Object.entries(model.metadata.validRanges || {})) {
+    const value = numericValues[name];
+    if (value !== null && value !== undefined && (value < low || value > high)) {
       throw new Error(`The ${name} input is outside its valid range.`);
     }
   }
-  if (record.isWeekend !== Number(record.weekday >= 6)) {
-    throw new Error('The weekday and weekend flag disagree.');
+  return raw;
+}
+
+function transform(model, raw) {
+  const {metadata, preprocessing} = model;
+  const rawIndex = Object.fromEntries(metadata.features.map((name, i) => [name, i]));
+  const values = [];
+  for (let i = 0; i < preprocessing.numericFeatures.length; i += 1) {
+    const name = preprocessing.numericFeatures[i];
+    const rawValue = raw[rawIndex[name]];
+    values.push(Math.fround(rawValue === null ? preprocessing.numericMedians[i] : rawValue));
+  }
+  for (const name of preprocessing.indicatorFeatures) {
+    values.push(raw[rawIndex[name]] === null ? 1 : 0);
+  }
+  for (let i = 0; i < preprocessing.categoricalFeatures.length; i += 1) {
+    const name = preprocessing.categoricalFeatures[i];
+    const value = raw[rawIndex[name]] ?? preprocessing.categoricalModes[i];
+    const categories = preprocessing.categories[i];
+    for (const category of categories) values.push(value === category ? 1 : 0);
   }
   return values;
 }
 
 function rfProbabilities(forest, values) {
-  const totals = [0, 0, 0];
+  const totals = [0, 0];
   for (const nodes of forest.trees) {
     let node = nodes[0];
     while (node.length === 4) {
-      node = nodes[values[node[0]] <= node[1] ? node[2] : node[3]];
+      node = nodes[values[node[0]] <= Math.fround(node[1]) ? node[2] : node[3]];
     }
-    for (let k = 0; k < 3; k += 1) totals[k] += node[k];
+    totals[0] += node[0];
+    totals[1] += node[1];
   }
   return totals.map((total) => total / forest.trees.length);
 }
 
-function xgboostProbabilities(boost, values) {
-  const margins = boost.baseMargins.map(Math.fround);
-  for (const tree of boost.trees) {
-    let node = tree.nodes[0];
-    while (node.length === 4) {
-      node = tree.nodes[values[node[0]] < Math.fround(node[1]) ? node[2] : node[3]];
-    }
-    margins[tree.classIndex] = Math.fround(margins[tree.classIndex] + Math.fround(node[0]));
-  }
-  const maximum = Math.max(...margins);
-  // Float64 exp and normalization differ only at float32 rounding scale from
-  // the native XGBoost CPU softmax; verification covers all training rows.
-  const exps = margins.map((margin) => Math.exp(margin - maximum));
-  const denominator = exps.reduce((a, b) => a + b, 0);
-  return exps.map((value) => value / denominator);
-}
-
 function classResult(classes, probabilities) {
   const classIndex = probabilities.indexOf(Math.max(...probabilities));
-  return { classIndex, label: classes[classIndex],
-    probabilities: Object.fromEntries(classes.map((name, k) => [name, probabilities[k]])) };
+  return {classIndex, label: classes[classIndex],
+    probabilities: Object.fromEntries(classes.map((name, k) => [name, probabilities[k]]))};
 }
 
 export function predictProductivity(model, record) {
-  const values = validateFeatures(model, record);
-  const rf = rfProbabilities(model.rf, values);
-  const xgboost = xgboostProbabilities(model.xgboost, values);
-  const averaged = rf.map((prob, k) => (prob + xgboost[k]) / 2);
+  const raw = validateFeatures(model, record);
+  const values = transform(model, raw);
+  const probabilities = rfProbabilities(model.rf, values);
   const warnings = [];
   for (const name of model.metadata.features) {
-    const bounds = model.metadata.trainingRanges[name];
-    if (record[name] < bounds.min || record[name] > bounds.max) {
-      warnings.push(`${name} is outside the range observed during training.`);
+    if (model.metadata.trainingRanges[name] && typeof record[name] === 'number') {
+      const bounds = model.metadata.trainingRanges[name];
+      if (record[name] < bounds.min || record[name] > bounds.max) {
+        warnings.push(`${name} is outside the range observed during training.`);
+      }
     }
   }
   return {
-    ...classResult(model.metadata.classes, averaged),
-    members: {
-      randomForest: classResult(model.metadata.classes, rf),
-      xgboost: classResult(model.metadata.classes, xgboost),
-    },
+    ...classResult(model.metadata.classes, probabilities),
     modelId: model.metadata.id,
     inputs: Object.fromEntries(model.metadata.features.map((name) => [name, record[name]])),
     warnings,
@@ -100,8 +105,10 @@ export function calendarFeatures(isoDate) {
   if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== isoDate) {
     throw new Error('The selected date is invalid.');
   }
-  const weekday = date.getUTCDay() || 7;
-  return { month: date.getUTCMonth() + 1, weekday, isWeekend: Number(weekday >= 6) };
+  const yearStart = Date.UTC(date.getUTCFullYear(), 0, 1);
+  const dayOfYearZeroBased = Math.floor((date.getTime() - yearStart) / 86400000);
+  const angle = 2 * Math.PI * dayOfYearZeroBased / 365.25;
+  return {month: date.getUTCMonth() + 1, season_sin: Math.sin(angle), season_cos: Math.cos(angle)};
 }
 
 export function modelSummary(model) {

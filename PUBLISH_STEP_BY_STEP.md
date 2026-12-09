@@ -50,7 +50,7 @@ This is a Cloudflare Worker project, not a Pages/static-site project; there is n
 2. Wait for a successful deployment. If it fails, open the build log and read the first error.
 3. Open the exact workers.dev URL that Cloudflare shows. A URL such as https://ecoangler.YOUR-SUBDOMAIN.workers.dev is an example, not an existing deployment.
 4. Select Kuala Terengganu and an available date, then choose Check fishing conditions.
-5. Verify the weather, marine conditions and Poor/Good/High estimate appear. Marine data can be unavailable for inland places; this is an expected state, not a reason to invent data.
+5. At a coastal location where both weather and marine history/forecast data are available, verify the weather, marine conditions and Good Day/Poor Day estimate appear. Missing marine inputs can prevent prediction; the app will not fabricate them.
 6. Add /api/health to your actual URL to check the application/model. It should return status "ok" and model_ready true.
 
 The workers.dev website is normally accessible to anyone with its link, even when the source repository is private. If you need a restricted website, configure Cloudflare access controls separately before sharing it.
@@ -69,7 +69,7 @@ Edit the files in GitHub and commit them to main. A connected Cloudflare Worker 
 
 ## Model limits
 
-Malaysian productivity is an experimental estimate learned from 593 catch-report dates at Honmoku, Japan. The website model uses temperature/wind/pressure daily means and calendar inputs, with no daily catch history. Water temperature, waves and sea level are context only. Japanese diagnostic accuracy is 53.29% shuffled CV and 49.58% chronological; these are not verified Malaysian accuracy. See training/README_model.md and training/model_card.json for the complete method, provenance and limitations.
+The experimental binary Random Forest was trained on 643 daily Honmoku, Japan records. The web endpoint uses the same 20 predictors as the notebook, including water temperature proxy, weather codes, sea-level range, 3-day lag values, previous-3-day means and seasonal sine/cosine. Good Day means catch per visitor is above the training median and Poor Day means it is at or below the median; the app does not take catch-per-visitor as an input. Chronological 80/20 test accuracy was 71.32% and macro F1 was 0.683 for Random Forest. This retrospective score is not verified Malaysian or live-forecast accuracy. See training/README_model.md and training/model_card.json for feature mappings, provenance and limitations.
 
 ## Official instructions
 

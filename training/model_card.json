@@ -1,305 +1,285 @@
 {
-  "id": "ecoangler-api-v1",
-  "displayName": "EcoAngler RF + XGBoost",
-  "version": "2026-10-17",
+  "id": "ecoangler-binary-rf-v2",
+  "displayName": "EcoAngler · Good Day / Poor Day",
+  "version": "2026-12-09",
   "features": [
+    "waterTemp",
     "airTemp",
     "windSpeed",
     "pressure",
+    "weather_code_daily",
+    "seaLevelRange_m",
+    "waterTemp_lag3d",
+    "airTemp_lag3d",
+    "windSpeed_lag3d",
+    "pressure_lag3d",
+    "weather_code_daily_lag3d",
+    "seaLevelRange_lag3d_m",
+    "waterTemp_prev3d_mean",
+    "airTemp_prev3d_mean",
+    "windSpeed_prev3d_mean",
+    "pressure_prev3d_mean",
+    "seaLevelRange_prev3d_mean_m",
     "month",
-    "weekday",
-    "isWeekend"
+    "season_sin",
+    "season_cos"
   ],
   "classes": [
-    "Poor",
-    "Good",
-    "High"
+    "Poor Day",
+    "Good Day"
   ],
-  "weights": [
-    0.5,
-    0.5
-  ],
-  "target": "reported catches per visitor",
-  "classCutoffs": [
-    3.3927762303333333,
-    7.613239343981306
-  ],
-  "trainingRows": 593,
+  "target": "catchPerVisitor > median cutoff: Good Day; otherwise Poor Day",
+  "classCutoff": 4.31377551,
+  "classCutoffRule": "Full-dataset median for the final refit. Chronological holdout evaluation used only the first 80% training median.",
+  "trainingRows": 643,
   "trainingFrom": "2025-02-01",
-  "trainingThrough": "2026-09-29",
+  "trainingThrough": "2026-11-26",
   "trainingLocation": "Honmoku, Japan",
-  "sourceFile": "hanmoku_with_history.csv",
-  "sourceSha256": "00a5fd3fefbfe6afb50ff0f7adabd7c3eddc04289dae6652cfac6f2d2085983d",
-  "originalCatchRows": 593,
-  "excludedWithoutCompleteHistoricalWeather": 0,
-  "historicalWeather": {
-    "source": "Open-Meteo Historical Weather API",
-    "file": "honmoku_archive.json",
-    "sha256": "6954ea050b604455bbfa73c5068b0be015802df84fbefbb2f6e7a98c2dfc408c",
-    "latitude": 35.46573,
-    "longitude": 139.61539,
-    "timezone": "Asia/Tokyo",
-    "hourlyUnits": {
-      "time": "iso8601",
-      "temperature_2m": "°C",
-      "wind_speed_10m": "km/h",
-      "pressure_msl": "hPa"
-    },
-    "aggregation": "Arithmetic mean of 24 complete hourly values per local calendar date",
-    "requestedLatitude": 35.4267,
-    "requestedLongitude": 139.6863
+  "sourceFile": "final_dataset.csv",
+  "sourceSha256": "1dbc5bac7f645a830ed4296c2ca1c465b97e0dc3f7191963d5b17d3ef67bd2f4",
+  "featureUnits": {
+    "waterTemp": "°C",
+    "airTemp": "°C",
+    "windSpeed": "km/h",
+    "pressure": "hPa",
+    "weather_code_daily": "WMO weather code (categorical)",
+    "seaLevelRange_m": "m",
+    "waterTemp_lag3d": "°C",
+    "airTemp_lag3d": "°C",
+    "windSpeed_lag3d": "km/h",
+    "pressure_lag3d": "hPa",
+    "weather_code_daily_lag3d": "WMO weather code (categorical)",
+    "seaLevelRange_lag3d_m": "m",
+    "waterTemp_prev3d_mean": "°C",
+    "airTemp_prev3d_mean": "°C",
+    "windSpeed_prev3d_mean": "km/h",
+    "pressure_prev3d_mean": "hPa",
+    "seaLevelRange_prev3d_mean_m": "m",
+    "month": "1–12",
+    "season_sin": "unitless",
+    "season_cos": "unitless"
   },
   "trainingRanges": {
+    "waterTemp": {
+      "min": 9.45,
+      "max": 29.271
+    },
     "airTemp": {
-      "min": -0.19166666666666668,
-      "max": 32.68333333333333
+      "min": 1.167,
+      "max": 30.729
     },
     "windSpeed": {
-      "min": 2.9625,
-      "max": 27.6875
+      "min": 0.995,
+      "max": 11.799
     },
     "pressure": {
-      "min": 994.5166666666668,
-      "max": 1029.7291666666667
+      "min": 994.604,
+      "max": 1029.75
+    },
+    "seaLevelRange_m": {
+      "min": 0.63,
+      "max": 2.06
+    },
+    "waterTemp_lag3d": {
+      "min": 9.45,
+      "max": 29.271
+    },
+    "airTemp_lag3d": {
+      "min": 1.167,
+      "max": 30.729
+    },
+    "windSpeed_lag3d": {
+      "min": 0.995,
+      "max": 11.799
+    },
+    "pressure_lag3d": {
+      "min": 994.604,
+      "max": 1029.75
+    },
+    "seaLevelRange_lag3d_m": {
+      "min": 0.63,
+      "max": 2.06
+    },
+    "waterTemp_prev3d_mean": {
+      "min": 9.543,
+      "max": 28.964
+    },
+    "airTemp_prev3d_mean": {
+      "min": 2.715,
+      "max": 30.179
+    },
+    "windSpeed_prev3d_mean": {
+      "min": 1.96,
+      "max": 9.437
+    },
+    "pressure_prev3d_mean": {
+      "min": 999.869,
+      "max": 1026.897
+    },
+    "seaLevelRange_prev3d_mean_m": {
+      "min": 0.71,
+      "max": 1.93
     },
     "month": {
       "min": 1.0,
       "max": 12.0
     },
-    "weekday": {
-      "min": 1.0,
-      "max": 7.0
+    "season_sin": {
+      "min": -0.999999,
+      "max": 0.999986
     },
-    "isWeekend": {
-      "min": 0.0,
-      "max": 1.0
+    "season_cos": {
+      "min": -0.999979,
+      "max": 0.999852
     }
   },
-  "featureUnits": {
-    "airTemp": "°C",
-    "windSpeed": "km/h",
-    "pressure": "hPa",
-    "month": "1–12",
-    "weekday": "Monday=1, Sunday=7",
-    "isWeekend": "0 or 1"
-  },
-  "apiMapping": {
-    "airTemp": "daily mean of hourly temperature_2m",
-    "windSpeed": "daily mean of hourly wind_speed_10m; wind_speed_unit=kmh",
-    "pressure": "daily mean of hourly pressure_msl",
-    "month": "selected local date month",
-    "weekday": "selected local date day of week, Monday=1",
-    "isWeekend": "selected local date Saturday/Sunday"
-  },
-  "status": "research-prototype",
-  "probabilitiesCalibrated": false,
-  "parameters": {
-    "rf": {
-      "n_estimators": 300,
-      "max_depth": 8,
-      "min_samples_leaf": 5,
-      "max_features": "sqrt",
-      "random_state": 42,
-      "n_jobs": 2
+  "evaluation": {
+    "protocol": "Chronological 80/20 split; split cutoff fitted on training median only.",
+    "trainingRows": 514,
+    "testRows": 129,
+    "trainingFrom": "2025-02-01",
+    "trainingThrough": "2026-07-09",
+    "testFrom": "2026-07-10",
+    "testThrough": "2026-11-26",
+    "trainingMedianCutoff": 4.6199598260000005,
+    "testClassCounts": {
+      "Poor Day": 84,
+      "Good Day": 45
     },
-    "xgboost": {
-      "n_estimators": 300,
+    "majorityBaselineAccuracy": 0.6511627906976745,
+    "models": {
+      "Random Forest": {
+        "accuracy": 0.7131782945736435,
+        "balancedAccuracy": 0.6817460317460318,
+        "macroF1": 0.6826673758393724,
+        "goodPrecision": 0.5909090909090909,
+        "goodRecall": 0.5777777777777777,
+        "confusionMatrix": [
+          [
+            66,
+            18
+          ],
+          [
+            19,
+            26
+          ]
+        ],
+        "classificationReport": {
+          "Poor Day": {
+            "precision": 0.7764705882352941,
+            "recall": 0.7857142857142857,
+            "f1-score": 0.7810650887573964,
+            "support": 84.0
+          },
+          "Good Day": {
+            "precision": 0.5909090909090909,
+            "recall": 0.5777777777777777,
+            "f1-score": 0.5842696629213483,
+            "support": 45.0
+          },
+          "accuracy": 0.7131782945736435,
+          "macro avg": {
+            "precision": 0.6836898395721925,
+            "recall": 0.6817460317460318,
+            "f1-score": 0.6826673758393724,
+            "support": 129.0
+          },
+          "weighted avg": {
+            "precision": 0.7117398333540604,
+            "recall": 0.7131782945736435,
+            "f1-score": 0.7124155216052867,
+            "support": 129.0
+          }
+        }
+      },
+      "XGBoost": {
+        "accuracy": 0.689922480620155,
+        "balancedAccuracy": 0.6638888888888889,
+        "macroF1": 0.6621267679413305,
+        "goodPrecision": 0.5531914893617021,
+        "goodRecall": 0.5777777777777777,
+        "confusionMatrix": [
+          [
+            63,
+            21
+          ],
+          [
+            19,
+            26
+          ]
+        ],
+        "classificationReport": {
+          "Poor Day": {
+            "precision": 0.7682926829268293,
+            "recall": 0.75,
+            "f1-score": 0.7590361445783133,
+            "support": 84.0
+          },
+          "Good Day": {
+            "precision": 0.5531914893617021,
+            "recall": 0.5777777777777777,
+            "f1-score": 0.5652173913043478,
+            "support": 45.0
+          },
+          "accuracy": 0.689922480620155,
+          "macro avg": {
+            "precision": 0.6607420861442657,
+            "recall": 0.6638888888888889,
+            "f1-score": 0.6621267679413305,
+            "support": 129.0
+          },
+          "weighted avg": {
+            "precision": 0.6932573828459709,
+            "recall": 0.689922480620155,
+            "f1-score": 0.6914249515757671,
+            "support": 129.0
+          }
+        }
+      }
+    },
+    "selectedForServing": "Random Forest"
+  },
+  "parameters": {
+    "randomForest": {
+      "n_estimators": 400,
+      "min_samples_leaf": 2,
+      "class_weight": "balanced_subsample",
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "xgboostComparison": {
+      "n_estimators": 400,
       "max_depth": 3,
-      "learning_rate": 0.05,
-      "min_child_weight": 5,
+      "learning_rate": 0.04,
       "subsample": 0.85,
       "colsample_bytree": 0.85,
-      "reg_lambda": 3,
-      "objective": "multi:softprob",
-      "num_class": 3,
-      "eval_metric": "mlogloss",
-      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "logloss",
       "random_state": 42,
-      "n_jobs": 2
+      "n_jobs": -1
     }
   },
   "versions": {
-    "python": "3.12.14",
-    "numpy": "2.5.4",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "pandas": "3.0.1",
     "scikit-learn": "1.9.1",
     "xgboost": "3.4.1"
   },
-  "evaluation": {
-    "random10Fold": {
-      "Random Forest": {
-        "accuracy": 0.5227655986509275,
-        "f1Macro": 0.5138172870681869,
-        "precisionMacro": 0.5125132896805616,
-        "recallMacro": 0.5214963707426019,
-        "confusionMatrix": [
-          [
-            111,
-            54,
-            34
-          ],
-          [
-            73,
-            65,
-            57
-          ],
-          [
-            33,
-            32,
-            134
-          ]
-        ]
-      },
-      "XGBoost": {
-        "accuracy": 0.524451939291737,
-        "f1Macro": 0.5174717123919262,
-        "precisionMacro": 0.5151254356633582,
-        "recallMacro": 0.5233088519520681,
-        "confusionMatrix": [
-          [
-            107,
-            57,
-            35
-          ],
-          [
-            69,
-            69,
-            57
-          ],
-          [
-            24,
-            40,
-            135
-          ]
-        ]
-      },
-      "Ensemble": {
-        "accuracy": 0.5328836424957841,
-        "f1Macro": 0.5225387306346826,
-        "precisionMacro": 0.5211263953710527,
-        "recallMacro": 0.5315466219988833,
-        "confusionMatrix": [
-          [
-            112,
-            52,
-            35
-          ],
-          [
-            68,
-            65,
-            62
-          ],
-          [
-            27,
-            33,
-            139
-          ]
-        ]
-      }
-    },
-    "chronological80_20": {
-      "trainingRows": 474,
-      "validationRows": 119,
-      "trainingThrough": "2026-05-30",
-      "validationFrom": "2026-05-31",
-      "validationThrough": "2026-09-29",
-      "cutoffs": [
-        3.280963759458383,
-        7.2599315068493135
-      ],
-      "models": {
-        "Random Forest": {
-          "accuracy": 0.5042016806722689,
-          "f1Macro": 0.3875139353400223,
-          "precisionMacro": 0.34117647058823525,
-          "recallMacro": 0.45769933049300066,
-          "confusionMatrix": [
-            [
-              18,
-              0,
-              13
-            ],
-            [
-              5,
-              0,
-              30
-            ],
-            [
-              11,
-              0,
-              42
-            ]
-          ]
-        },
-        "XGBoost": {
-          "accuracy": 0.5042016806722689,
-          "f1Macro": 0.3844393592677345,
-          "precisionMacro": 0.3328947368421053,
-          "recallMacro": 0.45769933049300066,
-          "confusionMatrix": [
-            [
-              18,
-              0,
-              13
-            ],
-            [
-              10,
-              0,
-              25
-            ],
-            [
-              10,
-              1,
-              42
-            ]
-          ]
-        },
-        "Ensemble": {
-          "accuracy": 0.4957983193277311,
-          "f1Macro": 0.37893972403776327,
-          "precisionMacro": 0.32882882882882886,
-          "recallMacro": 0.4514100223169,
-          "confusionMatrix": [
-            [
-              18,
-              0,
-              13
-            ],
-            [
-              7,
-              0,
-              28
-            ],
-            [
-              12,
-              0,
-              41
-            ]
-          ]
-        }
-      }
-    }
-  },
+  "status": "research-prototype",
+  "probabilitiesCalibrated": false,
   "limitations": [
-    "Research prototype trained on one Japanese fishing facility; not validated for Malaysia or new locations.",
-    "Website variant uses six automatic numeric weather/calendar features and differs from Chapter 3 environmental predictors.",
-    "The original CSV weather columns have unverified provenance; this model replaces them with date-aligned Open-Meteo historical weather.",
-    "Weather aggregation is the arithmetic mean of 24 complete hourly values per local calendar day, in Celsius, km/h and sea-level hPa.",
-    "No tide category, water temperature, weather category or catch history is supplied to this website model.",
-    "Probabilities are uncalibrated model scores, not verified chances of catching fish.",
-    "Random shuffled CV mixes dates and is a diagnostic, not evidence of future accuracy.",
-    "The later catch dates have been examined in previous experiments, so chronological results are reused diagnostics, not a fresh holdout.",
-    "Training uses historical weather reanalysis, while serving uses advance forecasts; performance on advance forecasts has not been established.",
-    "Relative tercile class thresholds are fitted within each evaluation training partition; final serving model has fixed full-training thresholds.",
-    "Do not interpret reported catches per visitor as a universal catch guarantee or boating safety advice."
+    "The model was trained on Honmoku, Japan daily records; its fishing-productivity estimates have not been validated in Malaysia or at other piers.",
+    "Good Day means catchPerVisitor above the training median; Poor Day means at or below it. This is a relative historical class, not a catch guarantee.",
+    "For serving, the selected-day features are assembled from Open-Meteo daily/hourly forecast values and derived 3-day statistics.",
+    "Historical training and future forecast values come from different data products; forecast-time accuracy has not been validated.",
+    "Sea surface temperature from the Marine API is a modelled sea-surface proxy and may not equal the training dataset water-temperature source.",
+    "seaLevelRange_m is derived as the daily max minus min of Open-Meteo sea_level_height_msl; the API includes tides and other sea-level effects, and coastal accuracy is limited.",
+    "Forecast features may be unavailable if complete hourly weather or marine values are missing; the app will return an error rather than silently invent values.",
+    "Probability scores are not calibrated probabilities."
   ],
   "sources": [
     "https://open-meteo.com/en/docs",
-    "https://open-meteo.com/en/docs/historical-weather-api",
     "https://open-meteo.com/en/docs/marine-weather-api"
-  ],
-  "trained_through": "2026-09-29",
-  "cv_accuracy": 0.5328836424957841,
-  "chronological_accuracy": 0.4957983193277311,
-  "chronological_macro_f1": 0.37893972403776327
+  ]
 }

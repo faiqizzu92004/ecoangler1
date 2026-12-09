@@ -37,7 +37,8 @@ export default {
       return json({error: 'Page not found.'}, 404);
     } catch (e) {
       const isInput = /Choose a date|shorter place|insufficient hourly/.test(e.message);
-      return json({error: isInput ? e.message : 'The live forecast service is unavailable. Please try again shortly.'}, isInput ? 400 : 503);
+      const dataGap = /Complete weather and marine data are unavailable|Marine data is required/.test(e.message);
+      return json({error: isInput || dataGap ? e.message : 'The live forecast service is unavailable. Please try again shortly.'}, isInput ? 400 : dataGap ? 422 : 503);
     }
   }
 };
