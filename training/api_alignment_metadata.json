@@ -1,0 +1,61 @@
+{
+  "source_csv": "final_dataset.csv",
+  "source_sha256": "1dbc5bac7f645a830ed4296c2ca1c465b97e0dc3f7191963d5b17d3ef67bd2f4",
+  "output_csv": "final_dataset_api_aligned.csv",
+  "rows": 643,
+  "date_from": "2025-02-01",
+  "date_through": "2026-11-26",
+  "location": {
+    "latitude": 35.4267,
+    "longitude": 139.6863,
+    "timezone": "Asia/Tokyo"
+  },
+  "daily_features": {
+    "airTemp": "mean of 24 hourly temperature_2m values (°C)",
+    "windSpeed": "mean of 24 hourly wind_speed_10m values (km/h)",
+    "pressure": "mean of 24 hourly pressure_msl values (hPa)",
+    "weather_code_daily": "daily weather_code (WMO code)",
+    "waterTemp": "mean of available daily sea_surface_temperature samples (°C)",
+    "seaLevelRange_m": "daily max minus min of 24 hourly sea_level_height_msl values (m)",
+    "lag3": "value on exactly date minus 3 calendar days",
+    "previous3d_mean": "arithmetic mean on date minus 1, minus 2, and minus 3 calendar days",
+    "season": "sin/cos of 2π × (day_of_year - 1) / 365.25"
+  },
+  "weather_api": "Open-Meteo Historical Forecast API; same Weather Forecast API archive family used by serving",
+  "weather_query_urls": [
+    "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=35.4267&longitude=139.6863&start_date=2025-02-01&end_date=2025-07-30&hourly=temperature_2m%2Cwind_speed_10m%2Cpressure_msl&daily=weather_code&timezone=Asia%2FTokyo&wind_speed_unit=kmh&temperature_unit=celsius",
+    "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=35.4267&longitude=139.6863&start_date=2025-07-31&end_date=2026-01-26&hourly=temperature_2m%2Cwind_speed_10m%2Cpressure_msl&daily=weather_code&timezone=Asia%2FTokyo&wind_speed_unit=kmh&temperature_unit=celsius",
+    "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=35.4267&longitude=139.6863&start_date=2026-01-27&end_date=2026-07-25&hourly=temperature_2m%2Cwind_speed_10m%2Cpressure_msl&daily=weather_code&timezone=Asia%2FTokyo&wind_speed_unit=kmh&temperature_unit=celsius",
+    "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=35.4267&longitude=139.6863&start_date=2026-07-26&end_date=2026-11-26&hourly=temperature_2m%2Cwind_speed_10m%2Cpressure_msl&daily=weather_code&timezone=Asia%2FTokyo&wind_speed_unit=kmh&temperature_unit=celsius"
+  ],
+  "weather_response_sha256": [
+    "faf0f3a8e6ce98b81ec21ab32b518d5ada5deb2188788b498152b2c5e7c40dd9",
+    "322dd572952a9b159cfcaf2c5e9e21fc592a512c8eb353de0ac5f626f311f20a",
+    "b984e91b628cc3ae3e9ec2e92118826a900a2cbc91117584856d2289e2679223",
+    "7d70c0ad32fe28ac2bb56425ba5929a5c9aef32235def85f2d7f3840deef66be"
+  ],
+  "marine_api": "Open-Meteo Marine API historical start_date/end_date data",
+  "marine_query_urls": [
+    "https://marine-api.open-meteo.com/v1/marine?latitude=35.4267&longitude=139.6863&start_date=2025-02-01&end_date=2025-07-30&hourly=sea_surface_temperature%2Csea_level_height_msl&timezone=Asia%2FTokyo&cell_selection=sea",
+    "https://marine-api.open-meteo.com/v1/marine?latitude=35.4267&longitude=139.6863&start_date=2025-07-31&end_date=2026-01-26&hourly=sea_surface_temperature%2Csea_level_height_msl&timezone=Asia%2FTokyo&cell_selection=sea",
+    "https://marine-api.open-meteo.com/v1/marine?latitude=35.4267&longitude=139.6863&start_date=2026-01-27&end_date=2026-07-25&hourly=sea_surface_temperature%2Csea_level_height_msl&timezone=Asia%2FTokyo&cell_selection=sea",
+    "https://marine-api.open-meteo.com/v1/marine?latitude=35.4267&longitude=139.6863&start_date=2026-07-26&end_date=2026-11-26&hourly=sea_surface_temperature%2Csea_level_height_msl&timezone=Asia%2FTokyo&cell_selection=sea"
+  ],
+  "marine_response_sha256": [
+    "fa2652bcacd786b3f1c902429df33b420f99d00ad55a7d993d30b55808fcd27c",
+    "6374ad2af684e4233b4bda18dbba779c47dd965614dc1fe4020540197a406699",
+    "5375018594174d959032de5c4334b7157d596100f1ae5d1e09181a193d3ff38d",
+    "0e50e1f7454523a18b6a0ec554ac827243e027a45beafe5baf80778d59bf61f4"
+  ],
+  "marine_archive_gap_fallbacks_from_original": {
+    "waterTemp": 10,
+    "seaLevelRange_m": 9
+  },
+  "limitations": [
+    "API reanalysis/archive values may differ from actual pier instruments.",
+    "Where marine archive cells were blank, existing water temperature and sea-level range values were retained only after near-exact checks against the same API definitions on overlapping dates.",
+    "Sea surface temperature is an API proxy for the dataset water-temperature field.",
+    "Sea-level range includes tides and other sea-level effects and may differ from a local tide gauge.",
+    "All dates are requested at the Honmoku app coordinates; matching coordinates does not establish measurement equivalence."
+  ]
+}

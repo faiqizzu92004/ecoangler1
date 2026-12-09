@@ -69,7 +69,7 @@ Edit the files in GitHub and commit them to main. A connected Cloudflare Worker 
 
 ## Model limits
 
-The experimental binary Random Forest was trained on 643 daily Honmoku, Japan records. The web endpoint uses the same 20 predictors as the notebook, including water temperature proxy, weather codes, sea-level range, 3-day lag values, previous-3-day means and seasonal sine/cosine. Good Day means catch per visitor is above the training median and Poor Day means it is at or below the median; the app does not take catch-per-visitor as an input. Chronological 80/20 test accuracy was 71.32% and macro F1 was 0.683 for Random Forest. This retrospective score is not verified Malaysian or live-forecast accuracy. See training/README_model.md and training/model_card.json for feature mappings, provenance and limitations.
+The experimental binary Random Forest was trained on 643 daily Honmoku, Japan records. The web endpoint uses the same 20 predictors as the notebook, including water temperature proxy, weather codes, sea-level range, 3-day lag values, previous-3-day means and seasonal sine/cosine. Good Day means catch per visitor is above the training median and Poor Day means it is at or below the median; the app does not take catch-per-visitor as an input. After API-aligning the environmental columns, chronological 80/20 test accuracy was 68.99% and macro F1 was 0.651 for Random Forest. This retrospective score is not verified Malaysian or live-forecast accuracy. See training/README_model.md and training/model_card.json for feature mappings, provenance and limitations.
 
 ## Official instructions
 

@@ -35,8 +35,8 @@
   "trainingFrom": "2025-02-01",
   "trainingThrough": "2026-11-26",
   "trainingLocation": "Honmoku, Japan",
-  "sourceFile": "final_dataset.csv",
-  "sourceSha256": "1dbc5bac7f645a830ed4296c2ca1c465b97e0dc3f7191963d5b17d3ef67bd2f4",
+  "sourceFile": "final_dataset_api_aligned.csv",
+  "sourceSha256": "1026273d3c3e213228c081d0520b3aa12819dbf7bf07c0107973f0b7d6ae4f83",
   "featureUnits": {
     "waterTemp": "°C",
     "airTemp": "°C",
@@ -62,19 +62,19 @@
   "trainingRanges": {
     "waterTemp": {
       "min": 9.45,
-      "max": 29.271
+      "max": 29.27083333333333
     },
     "airTemp": {
-      "min": 1.167,
-      "max": 30.729
+      "min": 1.4416666666666669,
+      "max": 29.820833333333336
     },
     "windSpeed": {
-      "min": 0.995,
-      "max": 11.799
+      "min": 4.616666666666666,
+      "max": 34.208333333333336
     },
     "pressure": {
-      "min": 994.604,
-      "max": 1029.75
+      "min": 994.9291666666668,
+      "max": 1029.7041666666669
     },
     "seaLevelRange_m": {
       "min": 0.63,
@@ -82,55 +82,55 @@
     },
     "waterTemp_lag3d": {
       "min": 9.45,
-      "max": 29.271
+      "max": 29.27083333333333
     },
     "airTemp_lag3d": {
-      "min": 1.167,
-      "max": 30.729
+      "min": 1.4416666666666669,
+      "max": 29.820833333333336
     },
     "windSpeed_lag3d": {
-      "min": 0.995,
-      "max": 11.799
+      "min": 4.616666666666666,
+      "max": 34.208333333333336
     },
     "pressure_lag3d": {
-      "min": 994.604,
-      "max": 1029.75
+      "min": 994.9291666666668,
+      "max": 1029.7041666666669
     },
     "seaLevelRange_lag3d_m": {
       "min": 0.63,
       "max": 2.06
     },
     "waterTemp_prev3d_mean": {
-      "min": 9.543,
-      "max": 28.964
+      "min": 9.543055555555556,
+      "max": 28.963888888888885
     },
     "airTemp_prev3d_mean": {
-      "min": 2.715,
-      "max": 30.179
+      "min": 2.840277777777778,
+      "max": 29.42638888888889
     },
     "windSpeed_prev3d_mean": {
-      "min": 1.96,
-      "max": 9.437
+      "min": 7.165277777777778,
+      "max": 26.90277777777777
     },
     "pressure_prev3d_mean": {
-      "min": 999.869,
-      "max": 1026.897
+      "min": 1000.1527777777778,
+      "max": 1026.875
     },
     "seaLevelRange_prev3d_mean_m": {
       "min": 0.71,
-      "max": 1.93
+      "max": 1.9300000000000004
     },
     "month": {
       "min": 1.0,
       "max": 12.0
     },
     "season_sin": {
-      "min": -0.999999,
-      "max": 0.999986
+      "min": -0.9999994220246924,
+      "max": 0.9999855506507186
     },
     "season_cos": {
-      "min": -0.999979,
-      "max": 0.999852
+      "min": -0.9999791929590824,
+      "max": 0.9998520419557736
     }
   },
   "evaluation": {
@@ -149,89 +149,89 @@
     "majorityBaselineAccuracy": 0.6511627906976745,
     "models": {
       "Random Forest": {
-        "accuracy": 0.7131782945736435,
-        "balancedAccuracy": 0.6817460317460318,
-        "macroF1": 0.6826673758393724,
-        "goodPrecision": 0.5909090909090909,
-        "goodRecall": 0.5777777777777777,
+        "accuracy": 0.689922480620155,
+        "balancedAccuracy": 0.6484126984126983,
+        "macroF1": 0.6511627906976745,
+        "goodPrecision": 0.5609756097560976,
+        "goodRecall": 0.5111111111111111,
         "confusionMatrix": [
           [
             66,
             18
           ],
           [
-            19,
-            26
+            22,
+            23
           ]
         ],
         "classificationReport": {
           "Poor Day": {
-            "precision": 0.7764705882352941,
+            "precision": 0.75,
             "recall": 0.7857142857142857,
-            "f1-score": 0.7810650887573964,
+            "f1-score": 0.7674418604651163,
             "support": 84.0
           },
           "Good Day": {
-            "precision": 0.5909090909090909,
-            "recall": 0.5777777777777777,
-            "f1-score": 0.5842696629213483,
+            "precision": 0.5609756097560976,
+            "recall": 0.5111111111111111,
+            "f1-score": 0.5348837209302325,
             "support": 45.0
           },
-          "accuracy": 0.7131782945736435,
+          "accuracy": 0.689922480620155,
           "macro avg": {
-            "precision": 0.6836898395721925,
-            "recall": 0.6817460317460318,
-            "f1-score": 0.6826673758393724,
+            "precision": 0.6554878048780488,
+            "recall": 0.6484126984126983,
+            "f1-score": 0.6511627906976745,
             "support": 129.0
           },
           "weighted avg": {
-            "precision": 0.7117398333540604,
-            "recall": 0.7131782945736435,
-            "f1-score": 0.7124155216052867,
+            "precision": 0.6840612592172434,
+            "recall": 0.689922480620155,
+            "f1-score": 0.6863169280692266,
             "support": 129.0
           }
         }
       },
       "XGBoost": {
-        "accuracy": 0.689922480620155,
-        "balancedAccuracy": 0.6638888888888889,
-        "macroF1": 0.6621267679413305,
-        "goodPrecision": 0.5531914893617021,
-        "goodRecall": 0.5777777777777777,
+        "accuracy": 0.6511627906976745,
+        "balancedAccuracy": 0.6031746031746031,
+        "macroF1": 0.6052363141788507,
+        "goodPrecision": 0.5,
+        "goodRecall": 0.4444444444444444,
         "confusionMatrix": [
           [
-            63,
-            21
+            64,
+            20
           ],
           [
-            19,
-            26
+            25,
+            20
           ]
         ],
         "classificationReport": {
           "Poor Day": {
-            "precision": 0.7682926829268293,
-            "recall": 0.75,
-            "f1-score": 0.7590361445783133,
+            "precision": 0.7191011235955056,
+            "recall": 0.7619047619047619,
+            "f1-score": 0.7398843930635838,
             "support": 84.0
           },
           "Good Day": {
-            "precision": 0.5531914893617021,
-            "recall": 0.5777777777777777,
-            "f1-score": 0.5652173913043478,
+            "precision": 0.5,
+            "recall": 0.4444444444444444,
+            "f1-score": 0.47058823529411764,
             "support": 45.0
           },
-          "accuracy": 0.689922480620155,
+          "accuracy": 0.6511627906976745,
           "macro avg": {
-            "precision": 0.6607420861442657,
-            "recall": 0.6638888888888889,
-            "f1-score": 0.6621267679413305,
+            "precision": 0.6095505617977528,
+            "recall": 0.6031746031746031,
+            "f1-score": 0.6052363141788507,
             "support": 129.0
           },
           "weighted avg": {
-            "precision": 0.6932573828459709,
-            "recall": 0.689922480620155,
-            "f1-score": 0.6914249515757671,
+            "precision": 0.6426704990854456,
+            "recall": 0.6511627906976745,
+            "f1-score": 0.6459438729114444,
             "support": 129.0
           }
         }
